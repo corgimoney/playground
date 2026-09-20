@@ -1,6 +1,6 @@
 # FX, stock, and crypto reference data
 
-Status: Frankfurter selected for FX; same-backend implementation recommended. Stock/crypto vendor selection remains open.
+Status: existing user-operated Frankfurter deployment selected; FX is free, stock/crypto quote access belongs to the paid plan. Same-backend integration recommended; stock/crypto vendor selection remains open.
 
 [Planning index](README.md)
 
@@ -9,7 +9,7 @@ Status: Frankfurter selected for FX; same-backend implementation recommended. St
 Start inside the existing TypeScript/Fastify service and PostgreSQL deployment. Separate reference-data modules from encrypted-sync modules in code, with their own routes, tables, upstream clients, rate limits, and job handling. No additional microservice, Redis, or streaming infrastructure is required initially.
 
 ```text
-Frankfurter ────────┐
+Existing Frankfurter deployment ─┐
 Stock quote API ────┼→ provider adapters → PostgreSQL reference cache
 Crypto quote API ──┘                           ↓
                                   typed reference-data endpoints
@@ -23,7 +23,7 @@ Provider credentials stay on the server. The backend fetches, normalizes, caches
 
 ## FX: Frankfurter
 
-Use Frankfurter's currently documented v2 API for latest and historical FX reference rates. It is a daily reference-rate source, not a live trading/bank conversion feed. Pin the API version; validate currency coverage and source policy using fixtures before implementation.
+Use the existing user-operated Frankfurter deployment for latest and historical FX reference rates. Do not create or deploy a second Frankfurter instance. Configure its base URL on the backend; the deployment URL and supported API version are still to be supplied/verified. The public documentation describes v2, but our adapter must match the existing deployment rather than assume it has been upgraded. It is a daily reference-rate source, not a live trading/bank conversion feed. Pin the verified deployment API version; validate currency coverage and source policy using fixtures before implementation.
 
 Persist base currency, quote currency, rate, effective date, provider/source metadata, and retrieval timestamp. Normalize to a fixed explicit base where practical and perform cross-rate arithmetic locally with exact decimals. Do not silently mix rates from different effective dates or source policies. Store an actual user-entered transaction exchange rate separately from reference valuations.
 
@@ -67,4 +67,18 @@ On-device reference caches preserve the last available data and timestamps. Offl
 
 Use recorded synthetic fixtures for routine CI. Test decimal normalization, dates/weekends, instrument collisions, partial batches, stale responses, vendor throttling, concurrent cache misses, and local valuation without network. Never require live vendor keys for ordinary tests. Add PostgreSQL tables through dbmate and check queries with SafeQL.
 
-Implement Frankfurter first, quote interfaces and fixtures alongside it, then select stock/crypto vendors after agreeing on supported markets and data freshness. Paid subscriptions require separate authorization. Extract a separate service only if rate, workload, or availability requirements eventually justify it.
+Connect to the existing Frankfurter deployment first, add quote interfaces and fixtures alongside it, then select stock/crypto vendors after agreeing on supported markets and data freshness. Paid subscriptions require separate authorization. Extract a separate service only if rate, workload, or availability requirements eventually justify it.
+
+## Free and paid access
+
+Confirmed product direction:
+
+- Free: currency reference rates from the existing Frankfurter deployment, including the client offline-cache behavior.
+- Paid: access to stock and crypto quote feeds through Beaver's backend. No pricing amount, billing provider, or historical-data tier is selected yet.
+- Core local unlock, financial records, calculations, exports, migrations, and manual price entry remain independent of a subscription check. Household-sync pricing is not decided by this quote-tier decision.
+
+Check paid entitlement on server quote/history routes before serving either a cache hit or triggering an upstream fetch. A shared cache does not make paid data public. Do not distribute vendor credentials to clients. Use provider budgets and per-account limits so one paid account cannot exhaust a feed's quota.
+
+Offline devices keep working with existing data and clearly dated cached observations. On subscription expiry, block new paid quote refreshes rather than locking the app, deleting user transactions, or preventing exports. Whether old vendor observations may be retained/displayed indefinitely is a vendor-license selection requirement, not an assumed right. Prefer vendors whose license supports the intended offline behavior; never destroy user-authored records to satisfy a market-data policy.
+
+The backend entitlement check governs new online data access only. Billing-provider integration and App Store purchase rules will be evaluated when designing monetization; they are not a reason to make local app access depend on a network call.

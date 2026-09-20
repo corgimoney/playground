@@ -15,6 +15,6 @@ Approve or amend these defaults before implementation:
 7. Canonical OpenAPI and independently versioned encrypted payloads.
 8. Offline-first receipt assistance after the core storage and sync work, with local-only receipt originals by default.
 9. Local setup and ongoing use require no online identity/session check; online account administration and sync remain network operations.
-10. Selected: Frankfurter for daily FX reference rates. Proposed: stock/crypto adapters and cache in the same backend; stock/crypto vendor selection remains open.
+10. Selected: use the existing user-operated Frankfurter deployment for free FX. Stock/crypto quotes are paid features. Proposed: adapters and shared cache in the same backend; stock/crypto vendors remain open. Local app access is never subscription-gated.
 
 Desktop shell versus browser-only launch, plugin licenses/budget, encryption driver per platform, hosting provider, bundle identifiers/developer team, production authentication details, stock/crypto vendors and market coverage, retention/support windows, and delegated recovery policy remain explicit decisions. They do not block the initial repository foundation; each must be resolved before its dependent production phase.

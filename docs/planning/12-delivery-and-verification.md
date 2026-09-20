@@ -53,7 +53,7 @@ Done when two distinct users synchronize a shared vault, cannot read each other'
 
 ### Phase 4 — Local attachments and reference data
 
-Add encrypted local receipt storage/export, snapshot bootstrap, provider adapters, price/FX cache behavior, and recovery/retention jobs. Use Frankfurter for FX within the existing backend. Select licensed stock/crypto sources separately; see the [market-data plan](15-market-data.md). Remote attachment sync and object storage remain optional extensions, not prerequisites.
+Add encrypted local receipt storage/export, snapshot bootstrap, provider adapters, price/FX cache behavior, and recovery/retention jobs. Connect the existing Frankfurter deployment for free FX through the backend; implement server-side paid entitlements for stock/crypto refreshes without gating local use. Select licensed stock/crypto sources separately; see the [market-data plan](15-market-data.md). Remote attachment sync and object storage remain optional extensions, not prerequisites.
 
 Done when local originals remain available offline, transactions sync without uploading local-only images, snapshots bootstrap a new device correctly, and stale/missing quotes are represented accurately offline. If optional attachment sync is implemented, prove encrypted retry-safe transfer separately.
 

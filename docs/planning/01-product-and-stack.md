@@ -24,6 +24,7 @@ Approval authorizes the phased implementation below. It does not authorize produ
 | Local database | Handwritten SQLite SQL through platform adapters; encrypted mobile and desktop drivers require verification |
 | Local AI | Existing OCR and on-device LLM plugins first; capability-gated per platform |
 | Backend | TypeScript on Node.js with Fastify |
+| Market data | Existing Frankfurter deployment for free FX; paid stock/crypto quote access via backend |
 | PostgreSQL access | Postgres.js with handwritten SQL and mandatory SafeQL checks |
 | Server migrations | dbmate with handwritten SQL files |
 | API contracts | Canonical OpenAPI specification; generated TypeScript client and transport types |
