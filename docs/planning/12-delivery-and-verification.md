@@ -6,7 +6,7 @@ Status: proposed for approval.
 
 ## Development and verification
 
-Provide documented commands for starting local dependencies, migrating PostgreSQL, checking SQL/types/contracts, running backend tests, testing Swift packages, and building the app targets. Use synthetic fixtures only. Commit dependency lockfiles and pin CI toolchains.
+Provide documented commands for starting local dependencies, migrating PostgreSQL, checking SQL/types/contracts, running backend tests, testing shared TypeScript packages, and building the app targets. Use synthetic fixtures only. Commit dependency lockfiles and pin CI toolchains.
 
 Required verification includes:
 
@@ -23,21 +23,21 @@ Required verification includes:
 - Local-only attachments remain private to their device and do not block record sync.
 - Old/new payload compatibility and unsupported-format preservation.
 - Receipt extraction evaluated against representative synthetic or consented test receipts.
-- iOS simulator and macOS builds, with physical-device tests for Keychain, AI, and lifecycle behavior.
+- Capacitor iOS simulator and Electron macOS builds, with physical-device tests for Keychain, AI, and lifecycle behavior.
 
 ## Implementation phases and acceptance criteria
 
 ### Phase 0 — Architecture and compatibility proof
 
-Validate GRDB/SQLCipher on all targets; Postgres.js/SafeQL/dbmate integration; and OpenAPI generation/runtime validation. Record the identity, key hierarchy, threat model, and sync compatibility decisions. Confirm toolchains and minimum OS against the installed SDKs.
+Validate existing Capacitor plugin combinations for encrypted SQLite, migration transactions, biometric-gated unlock, files, OCR, and Foundation Models; prove Electron encryption separately; and verify Postgres.js/SafeQL/dbmate plus OpenAPI generation/runtime validation. Browser real-data support is gated on a dedicated encrypted storage proof. No custom Swift is planned unless an identified requirement cannot be met by vetted plugins. Record the identity, key hierarchy, threat model, and sync compatibility decisions. Confirm toolchains and minimum OS against the installed SDKs.
 
-Done when representative encrypted local queries, checked PostgreSQL queries, and a generated Swift API call work in isolated examples, with unresolved security/product decisions explicitly recorded.
+Done when representative encrypted local queries, checked PostgreSQL queries, and a generated TypeScript API call work in isolated examples, with unresolved security/product decisions explicitly recorded.
 
 ### Phase 1 — Monorepo foundation
 
-Create the multiplatform app target, initial Swift modules, backend skeleton, contract generation, local dependency setup, migration runners, synthetic fixtures, and CI. Add health/version endpoints and a basic local account/transaction view.
+Create the shared React client and Capacitor iOS project, initial TypeScript packages, backend skeleton, contract generation, local dependency setup, migration runners, synthetic fixtures, and CI. Add health/version endpoints and a basic local account/transaction view.
 
-Done when a fresh checkout has documented setup, iOS/iPadOS and native macOS destinations build, a Swift client reaches the local backend, and CI validates migrations/contracts/SQL.
+Done when a fresh checkout has documented setup, iOS/iPadOS and the selected desktop shell build, a TypeScript client reaches the local backend, and CI validates migrations/contracts/SQL.
 
 ### Phase 2 — Offline financial core
 
@@ -59,7 +59,7 @@ Done when local originals remain available offline, transactions sync without up
 
 ### Phase 5 — Offline receipt assistant
 
-Implement Vision extraction, optional Foundation Models parsing, typed drafts, validation, duplicate detection, review/save, and a non-LLM fallback.
+Implement plugin-based OCR extraction, optional Foundation Models parsing on supported iOS devices, typed drafts, validation, duplicate detection, review/save, and a non-LLM fallback.
 
 Done when a supported, prepared device can create a reviewed transaction from a local receipt in airplane mode, and unsupported devices remain fully usable.
 

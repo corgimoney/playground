@@ -8,7 +8,11 @@ Status: proposed for approval.
 
 Start with an encrypted user store containing explicitly vault-scoped records, revisions, projections, outbox entries, and sync state. Keep public reference-data caches separate so they can be discarded and rebuilt. Account switching must isolate stores and keys.
 
-Use GRDB DatabaseMigrator with stable migration identifiers and handwritten SQL. Swift migration code may perform transformations that SQL alone cannot express cleanly.
+Use stable ordered migration identifiers and handwritten SQLite SQL shared by TypeScript storage adapters. Evaluate the selected plugin’s transaction and migration APIs; use one migration-history authority per store and prevent simultaneous migrations from windows/tabs. Implement transformations in TypeScript when necessary. Prove crash recovery, backup, WAL, and encryption behavior on each driver; do not assume plugin auto-upgrade semantics are sufficient.
+
+Mobile SQLCipher, Electron encrypted SQLite, and browser persistence are separate driver choices. Capawesome’s SQLite documentation currently limits its encryptionKey option to iOS/Android; Electron SQLite support does not establish encryption support. Browser IndexedDB/OPFS and standard SQLite WASM are not automatically encrypted. A production browser adapter must persist encrypted records and avoid plaintext durable projections, or use a separately validated encrypted database implementation.
+
+SafeQL checks PostgreSQL only. Local SQLite needs its own real-driver query/migration tests and typed result decoders; a TypeScript result assertion is not SQL verification.
 
 Migration policy:
 

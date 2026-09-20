@@ -1,23 +1,27 @@
-# Native Apple app
+# Capacitor client and desktop architecture
 
-Status: proposed for approval.
+Status: Capacitor direction accepted; implementation details proposed.
 
 [Planning index](README.md)
 
-The dependency direction is from UI and adapters toward the domain. The domain does not import SwiftUI, GRDB, networking libraries, or AI frameworks.
+The user has selected Capacitor over SwiftUI. Propose React + TypeScript + Vite for the bundled interface. The same responsive UI can run on iPhone/iPad through Capacitor, on Mac through Electron, and potentially as a browser/PWA app.
 
-Use a single SwiftUI multiplatform app target producing native iOS/iPadOS and macOS builds, not an iPad binary running on Mac or a required Catalyst build. Shared feature code owns screen behavior and reusable views. Platform-specific source folders own scenes, commands, framework integrations, and lifecycle details. Adapt to available window space and input capabilities rather than assuming every iPad is a desktop-sized screen. Keyboard support is shared where useful, including iPad Magic Keyboard. iPhone gets compact navigation and quick entry; iPad gets sidebar and multi-column layouts; Mac gets native windows, menus, tables, and keyboard commands.
+Domain code does not import React, Capacitor, Electron, or database drivers. Platform adapters supply storage, secure unlock, files, camera, OCR, and model access. Native plugins are the first choice; custom Swift is a fallback only for a demonstrated gap.
 
-UI state is main-actor isolated. Storage and sync have explicit concurrency boundaries. A single composition root creates live dependencies; previews and tests use deterministic substitutes. Background synchronization is opportunistic, not a prerequisite for saving or using the app.
-
-The write path is consistent across manual entry, imports, and AI:
+Use compact navigation on phones and multi-column views on wide windows. Share keyboard shortcuts and pointer support for iPad Magic Keyboard and desktop. Electron menus, file dialogs, and lifecycle integration belong in the desktop shell.
 
 ```text
-UI or local assistant
-    → typed capability
+React UI / receipt assistant
+    → typed local capabilities
     → permission and financial validation
-    → atomic local database change + outbox entry
+    → storage adapter: atomic local change + outbox entry
     → asynchronous encrypted sync
 ```
 
-Capabilities expose application operations such as creating a transaction, categorizing entries, and summarizing spending. They do not expose arbitrary SQL.
+Run expensive computation off the UI thread where practical. Preserve complete local operation when sync tokens expire or the server is unavailable. Plugin calls are asynchronous, but that alone does not make heavy JavaScript computation non-blocking.
+
+For Electron, keep Node access out of the renderer, enable context isolation/sandboxing where supported, and expose narrowly scoped validated IPC methods. Load bundled assets and enforce a strict CSP. On mobile, restrict bridge access/navigation to trusted bundled code. Do not load untrusted remote scripts or enable remote executable updates initially.
+
+Existing plugin APIs can return secrets into JavaScript. Therefore the previous assumption that keys always remain inside Swift no longer holds. Document actual exposure and lock behavior; if non-exportable native key handling becomes a hard requirement, a custom native operation-based bridge may be necessary.
+
+Desktop recommendation: Electron for the main offline finance experience. Browser/PWA is feasible with encrypted persistent storage and cached application assets, but has different durability, update-trust, and native-capability boundaries. See [capability investigation](14-capacitor-capabilities.md).

@@ -1,6 +1,6 @@
 # Beaver Money playground
 
-Planning the next generation of Beaver Money: native SwiftUI apps for iPhone, iPad, and Mac, with offline financial management, household vaults, and end-to-end encrypted sync.
+Planning the next generation of Beaver Money: a Capacitor app for iPhone and iPad with a shared web UI for desktop, with offline financial management, household vaults, and end-to-end encrypted sync.
 
 ## Planning
 
