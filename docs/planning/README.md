@@ -24,6 +24,8 @@ The Capacitor pivot is accepted; no app implementation has started. This folder 
 
 [Capacitor plugin and platform investigation](14-capacitor-capabilities.md)
 
+[FX, stock, and crypto reference data](15-market-data.md)
+
 [Source references](references.md)
 
 ## How we iterate

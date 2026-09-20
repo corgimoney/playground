@@ -4,7 +4,7 @@ Status: proposed for approval.
 
 [Planning index](README.md)
 
-Implement reference-data provider adapters with local fixtures first. Select real stock/FX providers only after reviewing coverage, history, caching rights, licensing, and cost. Store source/time metadata and show stale data honestly. Calculations must not silently treat missing prices as zero.
+FX uses Frankfurter. Stock/crypto provider adapters and shared reference-data caching live in the existing backend; vendor selection is pending. See the dedicated [market-data plan](15-market-data.md) for endpoints, caching, licensing, privacy, and offline behavior.
 
 Receipts are processed and stored on-device, encrypted, with no upload required. Default to local-only originals in this revision. The transaction extracted from a receipt can sync independently. On other devices, represent a local-only original as unavailable; do not imply that an attachment exists locally. Users can choose not to retain the original image after extraction.
 
