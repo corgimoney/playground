@@ -1,4 +1,4 @@
-# Beaver Money planning
+# Corgi Money planning
 
 Status: in discussion; implementation has not been approved or started.
 

@@ -5,7 +5,7 @@ Status: Capacitor direction accepted; implementation details proposed.
 [Planning index](README.md)
 
 ```text
-beaver-money/
+corgimoney/
 ├── apps/
 │   ├── client/                 # React + TypeScript + Vite; shared responsive UI
 │   │   ├── src/

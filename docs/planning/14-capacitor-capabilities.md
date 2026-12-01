@@ -24,7 +24,7 @@ Source: [Capacitor plugins](https://capacitorjs.com/docs/plugins), [official API
 | Biometric-gated secret release | A vault/secure-storage plugin with native access controls | Inspect implementation; cancellation, background lock, biometric changes, recovery, and key exposure |
 | Receipt OCR | @capacitor-mlkit/text-recognition | iOS/Android only; CocoaPods dependency; bundled language models and app size |
 | Apple on-device LLM | @capacitor/local-llm or third-party Foundation Models plugins | Maturity, hardware availability, structured output, cancellation, context limits, actual offline behavior |
-| Password + Secret Key, vault sharing, recovery, encrypted sync | Application protocol using established cryptographic libraries | No generic Capacitor plugin implements Beaver's complete security model |
+| Password + Secret Key, vault sharing, recovery, encrypted sync | Application protocol using established cryptographic libraries | No generic Capacitor plugin implements Corgi's complete security model |
 | Browser secure storage | Dedicated encrypted web adapter | Never use development-only plaintext plugin fallbacks |
 | Electron secure storage and database | Electron safeStorage plus a verified encrypted SQLite driver | Key release policy, IPC isolation, signing, and encryption support independent of mobile |
 

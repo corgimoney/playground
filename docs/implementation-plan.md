@@ -1,4 +1,4 @@
-# Beaver Money implementation plan
+# Corgi Money implementation plan
 
 The plan now lives in [docs/planning](planning/README.md), split into independently editable topics.
 

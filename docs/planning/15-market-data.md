@@ -37,7 +37,7 @@ Requirements: instrument discovery, quote currency, latest price, source/as-of t
 
 Twelve Data is a candidate for a combined stock/crypto feed; CoinGecko is a candidate if a separate crypto source provides better asset coverage. Neither is selected. Evaluate actual instruments and external-display, caching, historical-storage, and attribution rights for the intended app, rather than assuming a personal developer plan covers user-facing distribution.
 
-Use stable Beaver instrument IDs mapped to vendor IDs. Stock tickers alone are ambiguous: include exchange/venue and currency. For crypto, prefer provider IDs and chain/contract identity when applicable; symbols alone are ambiguous. Preserve whether a crypto quote is exchange-specific or an aggregate. Track stock adjustment policy for historical prices and avoid silently mixing adjusted and unadjusted series.
+Use stable Corgi instrument IDs mapped to vendor IDs. Stock tickers alone are ambiguous: include exchange/venue and currency. For crypto, prefer provider IDs and chain/contract identity when applicable; symbols alone are ambiguous. Preserve whether a crypto quote is exchange-specific or an aggregate. Track stock adjustment policy for historical prices and avoid silently mixing adjusted and unadjusted series.
 
 Sources: [Twelve Data API](https://twelvedata.com/docs), [Twelve Data usage](https://support.twelvedata.com/en/articles/5332349-commercial-and-personal-usage), [CoinGecko licensing](https://support.coingecko.com/hc/en-us/articles/16760512207257-What-Are-the-Differences-Between-Commercial-and-Custom-Licenses).
 
@@ -74,7 +74,7 @@ Connect to the existing Frankfurter deployment first, add quote interfaces and f
 Confirmed product direction:
 
 - Free: currency reference rates from the existing Frankfurter deployment, including the client offline-cache behavior.
-- Paid: access to stock and crypto quote feeds through Beaver's backend. No pricing amount, billing provider, or historical-data tier is selected yet.
+- Paid: access to stock and crypto quote feeds through Corgi's backend. No pricing amount, billing provider, or historical-data tier is selected yet.
 - Core local unlock, financial records, calculations, exports, migrations, and manual price entry remain independent of a subscription check. Household-sync pricing is not decided by this quote-tier decision.
 
 Check paid entitlement on server quote/history routes before serving either a cache hit or triggering an upstream fetch. A shared cache does not make paid data public. Do not distribute vendor credentials to clients. Use provider budgets and per-account limits so one paid account cannot exhaust a feed's quota.
